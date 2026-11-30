@@ -1,4 +1,4 @@
-nvidia-open
+nvidia-open-lts
 nvidia-utils
 nvidia-settings
 nvidia-prime
