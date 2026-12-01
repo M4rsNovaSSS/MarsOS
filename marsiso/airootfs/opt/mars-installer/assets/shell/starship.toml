@@ -1,129 +1,73 @@
 "$schema" = 'https://starship.rs/config-schema.json'
 
 format = """
+[╭](#A970FF)\
+[](#24143A)\
 $os\
-$username\
-$hostname\
+[](fg:#24143A bg:#35204F)\
 $directory\
+[](fg:#35204F bg:#482966)\
 $git_branch\
 $git_status\
-$c\
-$cpp\
+[](fg:#482966 bg:#603181)\
 $rust\
-$python\
-$nodejs\
-$golang\
-$java\
-$package\
+[](fg:#603181 bg:#7846A3)\
+$time\
 $cmd_duration\
-$time
-$character"""
-
-add_newline = true
-
-palette = "mars"
-
-[palettes.mars]
-bg = "#1A1B26"
-fg = "#C0CAF5"
-purple = "#BB9AF7"
-purple_dark = "#9D7CD8"
-blue = "#7AA2F7"
-cyan = "#7DCFFF"
-green = "#9ECE6A"
-yellow = "#E0AF68"
-orange = "#FF9E64"
-red = "#F7768E"
-grey = "#565F89"
-
-[character]
-success_symbol = "[❯](bold purple)"
-error_symbol = "[❯](bold red)"
-vimcmd_symbol = "[❮](bold cyan)"
-
-[os]
-disabled = false
-style = "bg:purple fg:bg"
-
-[os.symbols]
-Arch = " "
-Linux = " "
-
-[username]
-show_always = true
-style_user = "bg:purple fg:bg"
-style_root = "bg:red fg:bg"
-format = "[ $user ]($style)"
-
-[hostname]
-ssh_only = false
-style = "bg:purple_dark fg:bg"
-format = "[](fg:purple bg:purple_dark)[ $hostname ]($style)"
+[](fg:#7846A3)\
+\n[╰─](#A970FF) $character"""
 
 [directory]
-style = "bg:blue fg:bg"
+style = "bg:#35204F fg:#F2E8FF"
+format = "[ 𜰮 $path ]($style)"
 truncation_length = 3
-truncate_to_repo = true
-home_symbol = "~"
-read_only = " "
-format = "[](fg:purple_dark bg:blue)[ $path ]($style)"
+truncation_symbol = "…/"
+
+[directory.substitutions]
+"Documents" = "󰿦 DOCUMENTS "
+"Downloads" = "󰧩 DOWNLOADS "
+"Music" = " MUSIC "
+"Pictures" = " IMAGES "
 
 [git_branch]
-symbol = " "
-style = "bg:green fg:bg"
-format = "[](fg:blue bg:green)[ $symbol$branch ]($style)"
+symbol = " GIT"
+style = "bg:#482966 fg:#F2E8FF"
+format = '[[ $symbol $branch ](fg:#F2E8FF bg:#482966)]($style)'
 
 [git_status]
-style = "bg:green fg:bg"
-format = "[$all_status$ahead_behind ]($style)"
+style = "bg:#482966 fg:#F2E8FF"
+format = '[[ $all_status$ahead_behind ](fg:#F2E8FF bg:#482966)]($style)'
 
-[package]
-symbol = "󰏗 "
-style = "bg:cyan fg:bg"
-format = "[](fg:green bg:cyan)[ $symbol$version ]($style)"
+[jj_bookmark]
+symbol = "󰘬 JJ"
+style = "bg:#482966 fg:#F2E8FF"
+format = '[[ $symbol $bookmark(@$remote)$diverged( \(+$overflow_count others\)) ](fg:#F2E8FF bg:#482966)]($style)'
 
-[python]
-symbol = " "
-style = "bg:yellow fg:bg"
-format = "[](fg:cyan bg:yellow)[ $symbol$version ]($style)"
+[jj_status]
+style = "bg:#482966 fg:#F2E8FF"
+format = '[[ $all ](fg:#F2E8FF bg:#482966)]($style)'
 
 [rust]
-symbol = "󱘗 "
-style = "bg:orange fg:bg"
-format = "[](fg:yellow bg:orange)[ $symbol$version ]($style)"
+symbol = " RUST"
+style = "bg:#603181 fg:#F7ECFF"
+format = '[[ $symbol $version ](fg:#F7ECFF bg:#603181)]($style)'
 
-[nodejs]
-symbol = "󰎙 "
-style = "bg:green fg:bg"
-format = "[](fg:orange bg:green)[ $symbol$version ]($style)"
-
-[c]
-symbol = " "
-style = "bg:cyan fg:bg"
-format = "[](fg:green bg:cyan)[ $symbol ]($style)"
-
-[cpp]
-symbol = " "
-style = "bg:cyan fg:bg"
-format = "[ $symbol ]($style)"
-
-[golang]
-symbol = " "
-style = "bg:blue fg:bg"
-format = "[](fg:green bg:blue)[ $symbol$version ]($style)"
-
-[java]
-symbol = " "
-style = "bg:red fg:bg"
-format = "[](fg:pink bg:purple)[ $symbol$version ]($style)"
+[os]
+style = "bg:#24143A fg:#F2E8FF"
+format = "[  ]($style)"
+disabled = false
 
 [cmd_duration]
-min_time = 1000
-style = "bg:grey fg:fg"
-format = "[](fg:red bg:blue)[ 󰔛 $duration ]($style)"
+min_time = 500
+style = "bg:#7846A3 fg:#FFFFFF"
+format = '[[ 𜴊  $duration ](fg:#FFFFFF bg:#7846A3)]($style)'
 
 [time]
 disabled = false
-time_format = "%H:%M"
-style = "bg:purple fg:bg"
-format = "[](fg:grey bg:purple)[  $time ]($style)[](fg:purple)"
+time_format = "%R"
+style = "bg:#7846A3 fg:#FFFFFF"
+format = '[[ $time ](fg:#FFFFFF bg:#7846A3)]($style)'
+
+[character]
+success_symbol = "[🞧 ➤](fg:#C99FFF)"
+error_symbol = "[󱈸󱈸 ➤](fg:#8061A8)"
